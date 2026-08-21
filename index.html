@@ -1,0 +1,2924 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>PUBG Esports Hub | PUBG Mobile Esports News</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:Segoe UI,Arial,sans-serif;
+    background:#080b11;
+    color:#e8edf5;
+    line-height:1.6;
+}
+
+button,input{
+    font-family:inherit;
+}
+
+button{
+    cursor:pointer;
+}
+
+a{
+    color:inherit;
+    text-decoration:none;
+}
+
+.hidden{
+    display:none!important;
+}
+
+/* PROGRESS */
+#progressBar{
+    position:fixed;
+    top:0;
+    left:0;
+    height:3px;
+    width:0;
+    background:#f5b400;
+    z-index:9999;
+}
+
+/* TICKER */
+.ticker{
+    background:#05070a;
+    border-bottom:1px solid #1d2633;
+    overflow:hidden;
+    white-space:nowrap;
+}
+
+.ticker-track{
+    display:flex;
+    width:max-content;
+    animation:tickerMove 35s linear infinite;
+}
+
+.ticker-item{
+    padding:9px 25px;
+    font-size:12px;
+    border-right:1px solid #202938;
+}
+
+.live{
+    color:#ff4d4d;
+    font-weight:bold;
+}
+
+.upcoming{
+    color:#f5b400;
+    font-weight:bold;
+}
+
+@keyframes tickerMove{
+    from{transform:translateX(0)}
+    to{transform:translateX(-50%)}
+}
+
+/* HEADER */
+header{
+    position:sticky;
+    top:0;
+    z-index:500;
+    background:rgba(13,17,25,.96);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid #222c3b;
+}
+
+.nav{
+    max-width:1250px;
+    margin:auto;
+    padding:15px 20px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+}
+
+.logo{
+    font-size:21px;
+    font-weight:900;
+}
+
+.logo span{
+    color:#f5b400;
+}
+
+.nav-links{
+    display:flex;
+    gap:22px;
+}
+
+.nav-links a{
+    color:#aeb8c8;
+    font-size:14px;
+    font-weight:700;
+}
+
+.nav-links a:hover{
+    color:#f5b400;
+}
+
+.menu-btn{
+    display:none;
+    background:none;
+    border:0;
+    color:white;
+    font-size:25px;
+}
+
+/* HERO */
+.hero{
+    max-width:1250px;
+    margin:auto;
+    padding:55px 20px 35px;
+}
+
+.hero-box{
+    min-height:390px;
+    border:1px solid #283244;
+    border-radius:16px;
+    overflow:hidden;
+    background:
+    radial-gradient(circle at 75% 30%,rgba(245,180,0,.15),transparent 30%),
+    linear-gradient(135deg,#121a28,#080b11);
+    display:grid;
+    grid-template-columns:1.4fr 1fr;
+}
+
+.hero-text{
+    padding:55px;
+    display:flex;
+    justify-content:center;
+    flex-direction:column;
+}
+
+.eyebrow{
+    color:#f5b400;
+    font-size:12px;
+    font-weight:900;
+    letter-spacing:1.5px;
+    text-transform:uppercase;
+}
+
+.hero h1{
+    font-size:46px;
+    line-height:1.12;
+    margin:13px 0 18px;
+}
+
+.hero h1 span{
+    color:#f5b400;
+}
+
+.hero p{
+    color:#9ca9bc;
+    max-width:650px;
+}
+
+.hero-buttons{
+    display:flex;
+    gap:12px;
+    margin-top:25px;
+}
+
+.primary-btn,
+.secondary-btn{
+    padding:11px 18px;
+    border-radius:7px;
+    font-weight:800;
+    border:1px solid #354052;
+}
+
+.primary-btn{
+    background:#f5b400;
+    color:#101010;
+    border-color:#f5b400;
+}
+
+.secondary-btn{
+    background:#111722;
+    color:#d8e0eb;
+}
+
+.hero-visual{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:120px;
+    background:radial-gradient(circle,#26344b 0%,transparent 55%);
+}
+
+/* MAIN */
+.container{
+    max-width:1250px;
+    margin:auto;
+    padding:20px;
+}
+
+.section{
+    margin-top:45px;
+}
+
+.section-heading{
+    display:flex;
+    align-items:end;
+    justify-content:space-between;
+    margin-bottom:20px;
+}
+
+.section-heading h2{
+    font-size:27px;
+}
+
+.section-heading h2 span{
+    color:#f5b400;
+}
+
+.section-heading p{
+    color:#718096;
+    font-size:13px;
+}
+
+/* STATS */
+.stats{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:15px;
+}
+
+.stat{
+    background:#101620;
+    border:1px solid #232e3e;
+    border-radius:10px;
+    padding:20px;
+}
+
+.stat-number{
+    color:#f5b400;
+    font-size:25px;
+    font-weight:900;
+}
+
+.stat-label{
+    color:#8995a8;
+    font-size:13px;
+}
+
+/* FILTER */
+.filter-bar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:15px;
+    flex-wrap:wrap;
+    margin-bottom:22px;
+}
+
+.categories{
+    display:flex;
+    gap:8px;
+    flex-wrap:wrap;
+}
+
+.cat{
+    padding:8px 14px;
+    border-radius:20px;
+    border:1px solid #283345;
+    background:#101620;
+    color:#94a3b8;
+    font-size:12px;
+    font-weight:800;
+}
+
+.cat.active,
+.cat:hover{
+    background:#f5b400;
+    color:#101010;
+    border-color:#f5b400;
+}
+
+.search{
+    width:280px;
+}
+
+.search input{
+    width:100%;
+    background:#101620;
+    border:1px solid #303b4e;
+    border-radius:20px;
+    color:white;
+    padding:10px 15px;
+    outline:none;
+}
+
+.search input:focus{
+    border-color:#f5b400;
+}
+
+/* ARTICLES */
+.article-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+}
+
+.card{
+    background:#101620;
+    border:1px solid #232e3e;
+    border-radius:12px;
+    overflow:hidden;
+    transition:.25s;
+}
+
+.card:hover{
+    transform:translateY(-5px);
+    border-color:#f5b400;
+    box-shadow:0 10px 30px rgba(0,0,0,.25);
+}
+
+.card-image{
+    height:175px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:60px;
+    background:
+    radial-gradient(circle at center,#28364c,transparent 65%),
+    #0d131d;
+}
+
+.card-content{
+    padding:19px;
+}
+
+.card-meta{
+    display:flex;
+    justify-content:space-between;
+    font-size:11px;
+    margin-bottom:9px;
+}
+
+.category{
+    color:#f5b400;
+    font-weight:900;
+}
+
+.time{
+    color:#65748a;
+}
+
+.card h3{
+    font-size:18px;
+    line-height:1.35;
+    margin-bottom:9px;
+}
+
+.card p{
+    color:#8997aa;
+    font-size:13px;
+}
+
+.read{
+    display:inline-block;
+    color:#f5b400;
+    margin-top:15px;
+    font-size:13px;
+    font-weight:900;
+    cursor:pointer;
+}
+
+/* TOURNAMENTS */
+.tournament-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:18px;
+}
+
+.tournament{
+    background:#101620;
+    border:1px solid #263142;
+    border-radius:12px;
+    padding:22px;
+}
+
+.tournament-top{
+    display:flex;
+    justify-content:space-between;
+    gap:10px;
+}
+
+.status{
+    background:#173e2b;
+    color:#61db9a;
+    padding:4px 7px;
+    border-radius:4px;
+    height:max-content;
+    font-size:10px;
+    font-weight:900;
+}
+
+.tournament h3{
+    margin-bottom:8px;
+}
+
+.tournament p{
+    color:#8997aa;
+    font-size:13px;
+}
+
+.tournament-info{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:8px;
+    margin-top:15px;
+}
+
+.info{
+    background:#0b1018;
+    padding:9px;
+    border-radius:6px;
+}
+
+.info small{
+    display:block;
+    color:#64748b;
+    font-size:10px;
+}
+
+.info strong{
+    font-size:13px;
+}
+
+/* MATCHES */
+.matches{
+    background:#101620;
+    border:1px solid #263142;
+    border-radius:12px;
+    overflow:hidden;
+}
+
+.match{
+    display:grid;
+    grid-template-columns:100px 1fr 120px;
+    align-items:center;
+    gap:15px;
+    padding:16px 20px;
+    border-bottom:1px solid #202a38;
+}
+
+.match:last-child{
+    border-bottom:0;
+}
+
+.match-time{
+    color:#f5b400;
+    font-weight:900;
+    font-size:13px;
+}
+
+.match-teams{
+    display:flex;
+    justify-content:center;
+    gap:25px;
+    font-weight:800;
+}
+
+.match-status{
+    text-align:right;
+    color:#8491a5;
+    font-size:12px;
+}
+
+/* RANKINGS */
+.table-wrap{
+    overflow-x:auto;
+    background:#101620;
+    border:1px solid #263142;
+    border-radius:12px;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    min-width:650px;
+}
+
+th,td{
+    padding:14px 16px;
+    text-align:left;
+    border-bottom:1px solid #202a38;
+    font-size:13px;
+}
+
+th{
+    color:#f5b400;
+    font-size:11px;
+    text-transform:uppercase;
+}
+
+td{
+    color:#b9c3d1;
+}
+
+.rank{
+    color:#f5b400;
+    font-weight:900;
+}
+
+/* TEAMS */
+.team-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:15px;
+}
+
+.team{
+    text-align:center;
+    background:#101620;
+    border:1px solid #263142;
+    border-radius:10px;
+    padding:20px;
+}
+
+.team-logo{
+    width:65px;
+    height:65px;
+    margin:auto auto 12px;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:30px;
+    background:#182231;
+}
+
+.team p{
+    color:#718096;
+    font-size:12px;
+}
+
+/* ARTICLE PAGE */
+#articlePage{
+    display:none;
+}
+
+.article-reader{
+    max-width:850px;
+    margin:auto;
+    padding:45px 20px;
+}
+
+.back-btn{
+    color:#f5b400;
+    font-weight:900;
+    cursor:pointer;
+    margin-bottom:20px;
+    display:inline-block;
+}
+
+.article-reader h1{
+    font-size:42px;
+    line-height:1.2;
+    margin-bottom:15px;
+}
+
+.article-info{
+    color:#718096;
+    font-size:12px;
+    border-bottom:1px solid #232e3e;
+    padding-bottom:20px;
+    margin-bottom:30px;
+}
+
+.article-cover{
+    height:250px;
+    border-radius:12px;
+    border:1px solid #263142;
+    background:
+    radial-gradient(circle,#293b55,transparent 60%),
+    #0d131d;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:90px;
+    margin-bottom:30px;
+}
+
+.article-body{
+    color:#c7d0dc;
+    font-size:16px;
+    line-height:1.9;
+}
+
+.article-body p{
+    margin-bottom:20px;
+}
+
+.article-body h2{
+    color:#f5b400;
+    margin:35px 0 12px;
+    font-size:24px;
+}
+
+.article-body h3{
+    color:#e7edf5;
+    margin:25px 0 10px;
+}
+
+.article-body ul,
+.article-body ol{
+    margin:0 0 20px 25px;
+}
+
+.article-body li{
+    margin:8px 0;
+}
+
+.article-tip{
+    border-left:4px solid #f5b400;
+    background:#111a27;
+    padding:18px;
+    margin:25px 0;
+    border-radius:0 8px 8px 0;
+}
+
+.article-table{
+    width:100%;
+    min-width:500px;
+    margin:20px 0;
+}
+
+.article-table-wrap{
+    overflow-x:auto;
+}
+
+.related{
+    margin-top:50px;
+}
+
+.related-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:15px;
+}
+
+/* TOP */
+#topBtn{
+    position:fixed;
+    right:20px;
+    bottom:20px;
+    width:42px;
+    height:42px;
+    border:1px solid #394659;
+    border-radius:50%;
+    background:#111722;
+    color:#f5b400;
+    display:none;
+    z-index:400;
+}
+
+/* FOOTER */
+footer{
+    margin-top:70px;
+    background:#05070a;
+    border-top:1px solid #1f2937;
+    padding:40px 20px;
+    text-align:center;
+    color:#68758a;
+    font-size:13px;
+}
+
+footer strong{
+    color:#f5b400;
+}
+
+/* MOBILE */
+@media(max-width:950px){
+
+    .hero-box{
+        grid-template-columns:1fr;
+    }
+
+    .hero-visual{
+        min-height:180px;
+    }
+
+    .article-grid,
+    .tournament-grid{
+        grid-template-columns:1fr 1fr;
+    }
+
+    .stats{
+        grid-template-columns:1fr 1fr;
+    }
+
+    .team-grid{
+        grid-template-columns:1fr 1fr;
+    }
+}
+
+@media(max-width:650px){
+
+    .nav{
+        padding:13px 15px;
+    }
+
+    .nav-links{
+        display:none;
+    }
+
+    .menu-btn{
+        display:block;
+    }
+
+    .nav-links.mobile-open{
+        display:flex;
+        position:absolute;
+        top:58px;
+        left:0;
+        width:100%;
+        background:#0d1119;
+        padding:18px;
+        flex-direction:column;
+        gap:15px;
+        border-bottom:1px solid #263142;
+    }
+
+    .hero{
+        padding:25px 15px;
+    }
+
+    .hero-text{
+        padding:30px 23px;
+    }
+
+    .hero h1{
+        font-size:33px;
+    }
+
+    .hero-visual{
+        font-size:75px;
+    }
+
+    .container{
+        padding:15px;
+    }
+
+    .article-grid,
+    .tournament-grid,
+    .team-grid{
+        grid-template-columns:1fr;
+    }
+
+    .stats{
+        grid-template-columns:1fr 1fr;
+    }
+
+    .filter-bar{
+        align-items:stretch;
+    }
+
+    .search{
+        width:100%;
+    }
+
+    .match{
+        grid-template-columns:75px 1fr;
+    }
+
+    .match-status{
+        display:none;
+    }
+
+    .match-teams{
+        gap:10px;
+        font-size:12px;
+    }
+
+    .article-reader h1{
+        font-size:30px;
+    }
+
+    .article-cover{
+        height:190px;
+    }
+
+    .related-grid{
+        grid-template-columns:1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div id="progressBar"></div>
+
+<!-- TICKER -->
+<div class="ticker">
+<div class="ticker-track">
+
+<div class="ticker-item">
+<span class="live">● LIVE</span>
+PUBG Esports Hub — Competitive News & Updates
+</div>
+
+<div class="ticker-item">
+<span class="upcoming">FEATURE</span>
+PMNC • PMGO • PMGC Explained
+</div>
+
+<div class="ticker-item">
+<span class="upcoming">UPDATE</span>
+Competitive PUBG guides and analysis
+</div>
+
+<div class="ticker-item">
+<span class="live">● LIVE</span>
+PUBG Esports Hub — Competitive News & Updates
+</div>
+
+<div class="ticker-item">
+<span class="upcoming">FEATURE</span>
+PMNC • PMGO • PMGC Explained
+</div>
+
+</div>
+</div>
+
+<!-- HEADER -->
+<header>
+<div class="nav">
+
+<a href="#" class="logo" onclick="showHome()">
+PUBG <span>ESPORTS HUB</span>
+</a>
+
+<button class="menu-btn" onclick="toggleMenu()">☰</button>
+
+<nav class="nav-links" id="navLinks">
+
+<a href="#homeSection" onclick="showHome()">Home</a>
+<a href="#news" onclick="showHome()">News</a>
+<a href="#tournaments" onclick="showHome()">Tournaments</a>
+<a href="#matches" onclick="showHome()">Matches</a>
+<a href="#rankings" onclick="showHome()">Rankings</a>
+<a href="#teams" onclick="showHome()">Teams</a>
+
+</nav>
+</div>
+</header>
+
+<!-- HOME -->
+<main id="homeSection">
+
+<section class="hero">
+
+<div class="hero-box">
+
+<div class="hero-text">
+
+<div class="eyebrow">
+PUBG MOBILE ESPORTS
+</div>
+
+<h1>
+The World of <span>PUBG Esports</span>
+Starts Here
+</h1>
+
+<p>
+News, tournament explainers, competitive guides, team analysis,
+rankings, match coverage and everything you need to understand
+the PUBG Mobile esports scene.
+</p>
+
+<div class="hero-buttons">
+
+<button class="primary-btn"
+onclick="openArticle('pmgc')">
+Explore PMGC
+</button>
+
+<button class="secondary-btn"
+onclick="document.getElementById('news').scrollIntoView()">
+Explore Articles
+</button>
+
+</div>
+</div>
+
+<div class="hero-visual">
+🏆
+</div>
+
+</div>
+</section>
+
+<div class="container">
+
+<!-- STATS -->
+<section class="stats">
+
+<div class="stat">
+<div class="stat-number">13+</div>
+<div class="stat-label">Featured Articles</div>
+</div>
+
+<div class="stat">
+<div class="stat-number">PMNC</div>
+<div class="stat-label">National Championship</div>
+</div>
+
+<div class="stat">
+<div class="stat-number">PMGO</div>
+<div class="stat-label">Global Open</div>
+</div>
+
+<div class="stat">
+<div class="stat-number">PMGC</div>
+<div class="stat-label">Global Championship</div>
+</div>
+
+</section>
+
+<!-- NEWS -->
+<section class="section" id="news">
+
+<div class="section-heading">
+<div>
+<h2>Latest <span>Articles</span></h2>
+<p>Guides, strategy and competitive esports content</p>
+</div>
+</div>
+
+<div class="filter-bar">
+
+<div class="categories">
+
+<button class="cat active"
+onclick="filterCategory('all',this)">
+All
+</button>
+
+<button class="cat"
+onclick="filterCategory('esports',this)">
+Esports
+</button>
+
+<button class="cat"
+onclick="filterCategory('guide',this)">
+Guides
+</button>
+
+<button class="cat"
+onclick="filterCategory('training',this)">
+Training
+</button>
+
+<button class="cat"
+onclick="filterCategory('strategy',this)">
+Strategy
+</button>
+
+<button class="cat"
+onclick="filterCategory('tournament',this)">
+Tournaments
+</button>
+
+</div>
+
+<div class="search">
+<input
+id="search"
+type="text"
+placeholder="Search articles..."
+onkeyup="searchArticles()">
+</div>
+
+</div>
+
+<div class="article-grid" id="articleGrid">
+
+<!-- PRO ARTICLE -->
+<article class="card"
+data-category="guide"
+data-title="how to become a professional pubg esports player">
+
+<div class="card-image">🎮</div>
+
+<div class="card-content">
+
+<div class="card-meta">
+<span class="category">GUIDE</span>
+<span class="time">8 min read</span>
+</div>
+
+<h3>
+How to Become a Professional PUBG Esports Player
+</h3>
+
+<p>
+A roadmap covering mechanics, game sense, communication,
+teamwork and competitive preparation.
+</p>
+
+<a class="read"
+onclick="openArticle('pro')">
+Read Full Article →
+</a>
+
+</div>
+</article>
+
+<!-- ROLES -->
+<article class="card"
+data-category="esports"
+data-title="pubg esports team roles explained">
+
+<div class="card-image">🏆</div>
+
+<div class="card-content">
+
+<div class="card-meta">
+<span class="category">ESPORTS</span>
+<span class="time">7 min read</span>
+</div>
+
+<h3>PUBG Esports Team Roles Explained</h3>
+
+<p>
+Understand IGL, entry, second entry, support and information roles.
+</p>
+
+<a class="read"
+onclick="openArticle('roles')">
+Read Full Article →
+</a>
+
+</div>
+</article>
+
+<!-- WARMUP -->
+<article class="card"
+data-category="training"
+data-title="competitive pubg warm up routine">
+
+<div class="card-image">🔥</div>
+
+<div class="card-content">
+
+<div class="card-meta">
+<span class="category">TRAINING</span>
+<span class="time">6 min read</span>
+</div>
+
+<h3>Competitive PUBG Warm-Up Routine</h3>
+
+<p>
+Prepare your mechanics, reactions and communication before matches.
+</p>
+
+<a class="read"
+onclick="openArticle('warmup')">
+Read Full Article →
+</a>
+
+</div>
+</article>
+
+<!-- GAMESENSE -->
+<article class="card"
+data-category="strategy"
+data-title="pubg game sense decision making">
+
+<div class="card-image">🧠</div>
+
+<div class="card-content">
+
+<div class="card-meta">
+<span class="category">STRATEGY</span>
+<span class="time">9 min read</span>
+</div>
+
+<h3>PUBG Game Sense & Decision Making</h3>
+
+<p>
+Learn how information, positioning, rotations and fight selection
+affect competitive matches.
+</p>
+
+<a class="read"
+onclick="openArticle('gamesense')">
+Read Full Article →
+</a>
+
+</div>
+</article>
+
+<!-- TEAM -->
+<article class="card"
+data-category="esports"
+data-title="how to build a strong pubg esports team">
+
+<div class="card-image">👥</div>
+
+<div class="card-content">
+
+<div class="card-meta">
+<span class="category">ESPORTS</span>
+<span class="time">8 min read</span>
+</div>
+
+<h3>How to Build a Strong PUBG Esports Team</h3>
+
+<p>
+Find teammates, assign roles and develop team chemistry.
+</p>
+
+<a class="read"
+onclick="openArticle('team')">
+Read Full Article →
+</a>
+
+</div>
+</article>
+
+<!-- TRAINING -->
+<article class="card"
+data-category="training"
+data-title="competitive pubg training routine">
+
+<div class="card-image">⚡</div>
+
+<div class="card-content">
+
+<div class="card-meta">
+<span class="category">TRAINING</span>
+<span class="time">7 min read</span>
+</div>
+
+<h3>Competitive PUBG Training Routine</h3>
+
+<p>
+A structured practice plan covering mechanics, TDM, classics
+and VOD review.
+</p>
+
+<a class="read"
+onclick="openArticle('training')">
+Read Full Article →
+</a>
+
+</div>
+</article>
+
+<!-- ROTATION -->
+<article class="card"
+data-category="strategy"
+data-title="how to improve rotations pubg esports">
+
+<div class="card-image">🗺️</div>
+
+<div class="card-content">
+
+<div class="card-meta">
+<span class="category">STRATEGY</span>
+<span class="time">8 min read</span>
+</div>
+
+<h3>How to Improve Rotations in PUBG Esports</h3>
+
+<p>
+Understand early rotations, late rotations, terrain and information.
+</p>
+
+<a class="read"
+onclick="openArticle('rotation')">
+Read Full Article →
+</a>
+
+</div>
+</article>
+
+<!-- RECOIL -->
+<article class="card"
+data-category="guide"
+data-title="pubg recoil control guide">
+
+<div class="card-image">🎯</div>
+
+<div class="card-content">
+
+<div class="card-meta">
+<span class="category">GUIDE</span>
+<span class="time">7 min read</span>
+</div>
+
+<h3>PUBG Recoil Control Guide</h3>
+
+<p>
+Understand sensitivity, crosshair placement and weapon control.
+</p>
+
+<a class="read"
+onclick="openArticle('recoil')">
+Read Full Article →
+</a>
+
+</div>
+</article>
+
+<!-- REVIEW -->
+<article class="card"
+data-category="esports"
+data-title="how esports teams review tournament matches">
+
+<div class="card-image">📊</div>
+
+<div class="card-content">
+
+<div class="card-meta">
+<span class="category">ESPORTS</span>
+<span class="time">6 min read</span>
+</div>
+
+<h3>How Esports Teams Review Tournament Matches</h3>
+
+<p>
+Study mistakes, decisions and team communication.
+</p>
+
+<a class="read"
+onclick="openArticle('review')">
+Read Full Article →
+</a>
+
+</div>
+</article>
+
+<!-- COMMUNICATION -->
+<article class="card"
+data-category="strategy"
+data-title="how to communicate in pubg esports">
+
+<div class="card-image">🎙️</div>
+
+<div class="card-content">
+
+<div class="card-meta">
+<span class="category">STRATEGY</span>
+<span class="time">6 min read</span>
+</div>
+
+<h3>How to Communicate in PUBG Esports</h3>
+
+<p>
+Learn how clear and fast communication improves team play.
+</p>
+
+<a class="read"
+onclick="openArticle('communication')">
+Read Full Article →
+</a>
+
+</div>
+</article>
+
+<!-- PMNC -->
+<article class="card"
+data-category="tournament"
+data-title="pmnc pubg mobile national championship explained rules teams qualification">
+
+<div class="card-image">🇵🇰</div>
+
+<div class="card-content">
+
+<div class="card-meta">
+<span class="category">TOURNAMENT</span>
+<span class="time">10 min read</span>
+</div>
+
+<h3>PMNC Explained: Rules, Stages & Qualification</h3>
+
+<p>
+What PMNC is, how teams qualify, how stages work and how the
+competition can lead toward higher-level esports.
+</p>
+
+<a class="read"
+onclick="openArticle('pmnc')">
+Read Full Article →
+</a>
+
+</div>
+</article>
+
+<!-- PMGO -->
+<article class="card"
+data-category="tournament"
+data-title="pmgo pubg mobile global open explained rules teams qualification">
+
+<div class="card-image">🌍</div>
+
+<div class="card-content">
+
+<div class="card-meta">
+<span class="category">TOURNAMENT</span>
+<span class="time">10 min read</span>
+</div>
+
+<h3>PMGO Explained: Global Open Format & Qualification</h3>
+
+<p>
+Understand PMGO, qualification routes, stages, points,
+placements and international competition.
+</p>
+
+<a class="read"
+onclick="openArticle('pmgo')">
+Read Full Article →
+</a>
+
+</div>
+</article>
+
+<!-- PMGC -->
+<article class="card"
+data-category="tournament"
+data-title="pmgc pubg mobile global championship explained rules teams qualification">
+
+<div class="card-image">🏆</div>
+
+<div class="card-content">
+
+<div class="card-meta">
+<span class="category">TOURNAMENT</span>
+<span class="time">11 min read</span>
+</div>
+
+<h3>PMGC Explained: The PUBG Mobile Global Championship</h3>
+
+<p>
+Learn how PMGC works, qualification pathways, stages,
+competition structure and championship points.
+</p>
+
+<a class="read"
+onclick="openArticle('pmgc')">
+Read Full Article →
+</a>
+
+</div>
+</article>
+
+</div>
+</section>
+
+<!-- TOURNAMENTS -->
+<section class="section" id="tournaments">
+
+<div class="section-heading">
+<div>
+<h2>Featured <span>Tournaments</span></h2>
+<p>Major PUBG Mobile esports competitions</p>
+</div>
+</div>
+
+<div class="tournament-grid">
+
+<div class="tournament">
+
+<div class="tournament-top">
+<h3>🇵🇰 PMNC</h3>
+<span class="status">NATIONAL</span>
+</div>
+
+<p>
+PUBG Mobile National Championship. A national-level competition
+for teams competing within a country.
+</p>
+
+<div class="tournament-info">
+
+<div class="info">
+<small>LEVEL</small>
+<strong>National</strong>
+</div>
+
+<div class="info">
+<small>ARTICLE</small>
+<strong onclick="openArticle('pmnc')" style="cursor:pointer;color:#f5b400;">
+Read Guide
+</strong>
+</div>
+
+</div>
+</div>
+
+<div class="tournament">
+
+<div class="tournament-top">
+<h3>🌍 PMGO</h3>
+<span class="status">GLOBAL</span>
+</div>
+
+<p>
+PUBG Mobile Global Open, connecting competitive teams through
+regional and international stages.
+</p>
+
+<div class="tournament-info">
+
+<div class="info">
+<small>LEVEL</small>
+<strong>Global</strong>
+</div>
+
+<div class="info">
+<small>ARTICLE</small>
+<strong onclick="openArticle('pmgo')" style="cursor:pointer;color:#f5b400;">
+Read Guide
+</strong>
+</div>
+
+</div>
+</div>
+
+<div class="tournament">
+
+<div class="tournament-top">
+<h3>🏆 PMGC</h3>
+<span class="status">CHAMPIONSHIP</span>
+</div>
+
+<p>
+PUBG Mobile Global Championship, the top-level championship
+event in the PUBG Mobile esports ecosystem.
+</p>
+
+<div class="tournament-info">
+
+<div class="info">
+<small>LEVEL</small>
+<strong>Global</strong>
+</div>
+
+<div class="info">
+<small>ARTICLE</small>
+<strong onclick="openArticle('pmgc')" style="cursor:pointer;color:#f5b400;">
+Read Guide
+</strong>
+</div>
+
+</div>
+</div>
+
+</div>
+</section>
+
+<!-- MATCHES -->
+<section class="section" id="matches">
+
+<div class="section-heading">
+<div>
+<h2>Match <span>Schedule</span></h2>
+<p>Demo schedule — replace with current event data</p>
+</div>
+</div>
+
+<div class="matches">
+
+<div class="match">
+<div class="match-time">18:00 UTC</div>
+<div class="match-teams">
+<span>Team Alpha</span>
+<span>VS</span>
+<span>Wolf Gaming</span>
+</div>
+<div class="match-status">Upcoming</div>
+</div>
+
+<div class="match">
+<div class="match-time">19:30 UTC</div>
+<div class="match-teams">
+<span>FireX</span>
+<span>VS</span>
+<span>Elite Force</span>
+</div>
+<div class="match-status">Upcoming</div>
+</div>
+
+<div class="match">
+<div class="match-time">21:00 UTC</div>
+<div class="match-teams">
+<span>Alpha</span>
+<span>VS</span>
+<span>FireX</span>
+</div>
+<div class="match-status">Match 3</div>
+</div>
+
+</div>
+</section>
+
+<!-- RANKINGS -->
+<section class="section" id="rankings">
+
+<div class="section-heading">
+<div>
+<h2>Team <span>Rankings</span></h2>
+<p>Demo leaderboard</p>
+</div>
+</div>
+
+<div class="table-wrap">
+
+<table>
+
+<thead>
+<tr>
+<th>#</th>
+<th>Team</th>
+<th>Matches</th>
+<th>Placement</th>
+<th>Elims</th>
+<th>Points</th>
+</tr>
+</thead>
+
+<tbody>
+
+<tr>
+<td class="rank">1</td>
+<td>🦅 Team Alpha</td>
+<td>12</td>
+<td>86</td>
+<td>54</td>
+<td><strong>140</strong></td>
+</tr>
+
+<tr>
+<td class="rank">2</td>
+<td>🐺 Wolf Gaming</td>
+<td>12</td>
+<td>79</td>
+<td>51</td>
+<td><strong>130</strong></td>
+</tr>
+
+<tr>
+<td class="rank">3</td>
+<td>🔥 FireX Squad</td>
+<td>12</td>
+<td>75</td>
+<td>48</td>
+<td><strong>123</strong></td>
+</tr>
+
+<tr>
+<td class="rank">4</td>
+<td>⚔️ Elite Force</td>
+<td>12</td>
+<td>69</td>
+<td>44</td>
+<td><strong>113</strong></td>
+</tr>
+
+<tr>
+<td>5</td>
+<td>🐉 Dragon Core</td>
+<td>12</td>
+<td>65</td>
+<td>42</td>
+<td><strong>107</strong></td>
+</tr>
+
+</tbody>
+</table>
+</div>
+</section>
+
+<!-- TEAMS -->
+<section class="section" id="teams">
+
+<div class="section-heading">
+<div>
+<h2>Featured <span>Teams</span></h2>
+<p>Demo team directory</p>
+</div>
+</div>
+
+<div class="team-grid">
+
+<div class="team">
+<div class="team-logo">🦅</div>
+<h3>Team Alpha</h3>
+<p>Rank #1 • Competitive Squad</p>
+</div>
+
+<div class="team">
+<div class="team-logo">🐺</div>
+<h3>Wolf Gaming</h3>
+<p>Rank #2 • Competitive Squad</p>
+</div>
+
+<div class="team">
+<div class="team-logo">🔥</div>
+<h3>FireX Squad</h3>
+<p>Rank #3 • Competitive Squad</p>
+</div>
+
+<div class="team">
+<div class="team-logo">⚔️</div>
+<h3>Elite Force</h3>
+<p>Rank #4 • Competitive Squad</p>
+</div>
+
+<div class="team">
+<div class="team-logo">🐉</div>
+<h3>Dragon Core</h3>
+<p>Rank #5 • Competitive Squad</p>
+</div>
+
+<div class="team">
+<div class="team-logo">👑</div>
+<h3>Royal Titans</h3>
+<p>Rank #6 • Competitive Squad</p>
+</div>
+
+<div class="team">
+<div class="team-logo">🚀</div>
+<h3>Nova Esports</h3>
+<p>Rank #7 • Competitive Squad</p>
+</div>
+
+<div class="team">
+<div class="team-logo">☠️</div>
+<h3>ShadowX</h3>
+<p>Rank #8 • Competitive Squad</p>
+</div>
+
+</div>
+</section>
+
+</div>
+</main>
+
+<!-- ARTICLE PAGE -->
+<section id="articlePage">
+
+<div class="article-reader">
+
+<div class="back-btn" onclick="showHome()">
+← Back to PUBG Esports Hub
+</div>
+
+<div class="article-cover" id="articleCover">🎮</div>
+
+<h1 id="articleTitle"></h1>
+
+<div class="article-info" id="articleInfo"></div>
+
+<div class="article-body" id="articleBody"></div>
+
+<div class="related">
+
+<div class="section-heading">
+<div>
+<h2>Related <span>Articles</span></h2>
+</div>
+</div>
+
+<div class="related-grid" id="relatedGrid"></div>
+
+</div>
+
+</div>
+</section>
+
+<button id="topBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+↑
+</button>
+
+<footer>
+
+<p>
+<strong>PUBG Esports Hub</strong>
+</p>
+
+<p>
+Independent PUBG esports news, guides and analysis.
+</p>
+
+<p style="margin-top:10px;">
+© 2026 PUBG Esports Hub • Demo Website
+</p>
+
+</footer>
+
+<script>
+
+/* =========================================
+   ARTICLE DATABASE
+========================================= */
+
+const articles = {
+
+pro:{
+title:"How to Become a Professional PUBG Esports Player",
+icon:"🎮",
+category:"Guide",
+time:"8 min read",
+body:`
+
+<p>
+Becoming a professional PUBG Mobile esports player is a long-term
+process. Competitive players need much more than good aim. They
+need mechanical consistency, game sense, communication, teamwork,
+discipline and the ability to make good decisions under pressure.
+</p>
+
+<h2>1. Build Mechanical Skills</h2>
+
+<p>
+Mechanical skill includes aim, recoil control, movement,
+crosshair placement and close-range fighting. These skills form
+the foundation of competitive gameplay.
+</p>
+
+<h2>2. Develop Game Sense</h2>
+
+<p>
+Game sense means understanding what is happening around your team.
+Players use gunshots, footsteps, vehicles, the kill feed, zone
+movement and enemy positions to make decisions.
+</p>
+
+<h2>3. Master Communication</h2>
+
+<p>
+Competitive communication should be short, clear and useful.
+Players need to communicate enemy locations, damage, knocks,
+utility and rotations.
+</p>
+
+<h2>4. Find the Right Team</h2>
+
+<p>
+A strong individual player can still struggle if the squad has
+poor teamwork. Find teammates who share similar goals and can
+communicate properly.
+</p>
+
+<h2>5. Play Competitive Matches</h2>
+
+<p>
+Scrims and tournaments provide experience that ordinary matches
+cannot completely reproduce. They teach players how to perform
+under pressure.
+</p>
+
+<h2>6. Review Your Gameplay</h2>
+
+<p>
+Study important fights, rotations, positioning mistakes and
+communication problems.
+</p>
+
+<div class="article-tip">
+<strong>Pro Tip:</strong> Don't try to improve everything at once.
+Choose one weakness and work on it consistently.
+</div>
+
+<h2>Final Thoughts</h2>
+
+<p>
+Professional development takes time. Focus on sustainable practice,
+teamwork and learning from every match.
+</p>
+`
+},
+
+roles:{
+title:"PUBG Esports Team Roles Explained",
+icon:"🏆",
+category:"Esports",
+time:"7 min read",
+body:`
+
+<p>
+A competitive PUBG squad works best when every player understands
+their responsibilities. Teams can use different systems, but
+several common roles appear in competitive PUBG.
+</p>
+
+<h2>IGL — In-Game Leader</h2>
+
+<p>
+The IGL makes major tactical decisions such as rotations,
+positioning, engagement timing and adapting to the match.
+</p>
+
+<h2>Entry Fragger</h2>
+
+<p>
+The entry player is generally one of the team's aggressive
+fighters and tries to create an opening during engagements.
+</p>
+
+<h2>Second Entry</h2>
+
+<p>
+The second entry follows the first player and is ready to trade,
+support a push or exploit an opening.
+</p>
+
+<h2>Support</h2>
+
+<p>
+A support player can help with utility, cover fire, information
+and positioning.
+</p>
+
+<h2>Information Player</h2>
+
+<p>
+Some teams use a player to gather information around the squad.
+This information can help the IGL choose better rotations.
+</p>
+
+<div class="article-tip">
+<strong>Remember:</strong> Roles can change depending on the
+situation. A good player should be adaptable.
+</div>
+`
+},
+
+warmup:{
+title:"Competitive PUBG Warm-Up Routine",
+icon:"🔥",
+category:"Training",
+time:"6 min read",
+body:`
+
+<p>
+A good warm-up prepares your mechanics and concentration without
+making you tired before the actual match.
+</p>
+
+<h2>Movement</h2>
+<p>
+Practice movement, crouching, peeking and comfortable control.
+</p>
+
+<h2>Recoil Practice</h2>
+<p>
+Practice controlled sprays with your commonly used weapons.
+Focus on consistency rather than speed.
+</p>
+
+<h2>Close-Range Practice</h2>
+<p>
+TDM can be useful for practicing close-range fights, movement and
+reaction speed.
+</p>
+
+<h2>Team Communication</h2>
+<p>
+Before a competitive match, make sure everyone understands roles
+and the basic plan.
+</p>
+
+<h2>Example Routine</h2>
+
+<ul>
+<li>5 minutes movement practice</li>
+<li>5 minutes recoil control</li>
+<li>10 minutes close-range practice</li>
+<li>Team strategy discussion</li>
+<li>Short mental reset</li>
+</ul>
+`
+},
+
+gamesense:{
+title:"PUBG Game Sense & Decision Making",
+icon:"🧠",
+category:"Strategy",
+time:"9 min read",
+body:`
+
+<p>
+Game sense is one of the biggest differences between casual and
+competitive gameplay.
+</p>
+
+<h2>Collect Information</h2>
+<p>
+Listen for gunshots, footsteps and vehicles. Watch the kill feed
+and remember where enemies were last seen.
+</p>
+
+<h2>Understand Your Position</h2>
+<p>
+Consider cover, terrain, compounds and possible enemy angles.
+</p>
+
+<h2>Choose Your Fights</h2>
+<p>
+Not every enemy needs to be challenged. A fight may expose your
+team to another squad.
+</p>
+
+<h2>Make Better Rotations</h2>
+<p>
+Consider the zone, terrain, vehicles, enemy information and
+available cover before moving.
+</p>
+
+<div class="article-tip">
+<strong>Key Question:</strong> What information do we have,
+what information are we missing and what decision gives us the
+best position?
+</div>
+`
+},
+
+team:{
+title:"How to Build a Strong PUBG Esports Team",
+icon:"👥",
+category:"Esports",
+time:"8 min read",
+body:`
+
+<p>
+Building a strong esports team requires more than finding four
+players with good statistics. Compatibility, communication and
+shared goals are equally important.
+</p>
+
+<h2>Find Compatible Players</h2>
+<p>
+Players should have complementary strengths.
+</p>
+
+<h2>Define Roles</h2>
+<p>
+Every player should understand their main responsibility.
+</p>
+
+<h2>Build Communication</h2>
+<p>
+Create simple communication rules and use consistent callouts.
+</p>
+
+<h2>Practice Together</h2>
+<p>
+Regular practice helps teammates understand each other's habits
+and decision making.
+</p>
+
+<h2>Review Matches</h2>
+<p>
+After matches, identify specific mistakes instead of simply
+blaming players.
+</p>
+
+<h2>Set Team Goals</h2>
+<p>
+Goals could include tournament qualification, better placements
+or improved consistency.
+</p>
+`
+},
+
+training:{
+title:"Competitive PUBG Training Routine",
+icon:"⚡",
+category:"Training",
+time:"7 min read",
+body:`
+
+<p>
+A structured routine helps players practice efficiently instead
+of simply playing for long hours.
+</p>
+
+<h2>Mechanical Practice</h2>
+<p>
+Work on aim, recoil control and movement.
+</p>
+
+<h2>TDM</h2>
+<p>
+Use TDM for close-range fights, reactions and movement.
+</p>
+
+<h2>Classic Matches</h2>
+<p>
+Practice rotations, positioning, survival decisions and adapting
+to unpredictable situations.
+</p>
+
+<h2>Team Practice</h2>
+<p>
+Practice communication, coordinated pushes and rotations.
+</p>
+
+<h2>VOD Review</h2>
+<p>
+Review important mistakes and write down possible solutions.
+</p>
+
+<h2>Sample Session</h2>
+<ul>
+<li>10 minutes mechanical warm-up</li>
+<li>15 minutes TDM</li>
+<li>Classic practice</li>
+<li>Team strategy practice</li>
+<li>Short review</li>
+</ul>
+`
+},
+
+rotation:{
+title:"How to Improve Rotations in PUBG Esports",
+icon:"🗺️",
+category:"Strategy",
+time:"8 min read",
+body:`
+
+<p>
+Rotations are one of the most important strategic elements in
+competitive PUBG.
+</p>
+
+<h2>Early Rotation</h2>
+<p>
+Moving early can help secure strong positions before other teams.
+</p>
+
+<h2>Late Rotation</h2>
+<p>
+Late rotations provide more information but can become dangerous
+when many teams are already positioned.
+</p>
+
+<h2>Terrain</h2>
+<p>
+Open ground, hills, compounds and natural cover all affect
+rotation safety.
+</p>
+
+<h2>Vehicles</h2>
+<p>
+Vehicles provide mobility and can sometimes provide temporary
+cover.
+</p>
+
+<h2>Adapt</h2>
+<p>
+There is no single perfect rotation. Good teams adapt as new
+information appears.
+</p>
+`
+},
+
+recoil:{
+title:"PUBG Recoil Control Guide",
+icon:"🎯",
+category:"Guide",
+time:"7 min read",
+body:`
+
+<p>
+Recoil control is an important mechanical skill for PUBG players.
+</p>
+
+<h2>Understand Your Weapon</h2>
+<p>
+Different weapons behave differently. Learn the weapons you use
+most often.
+</p>
+
+<h2>Crosshair Placement</h2>
+<p>
+Keep your crosshair near the expected enemy position to reduce
+correction time.
+</p>
+
+<h2>Sensitivity</h2>
+<p>
+A comfortable sensitivity is more important than copying another
+player's settings.
+</p>
+
+<h2>Practice Bursts</h2>
+<p>
+Start with controlled bursts and gradually work toward longer
+sprays.
+</p>
+
+<div class="article-tip">
+<strong>Training Tip:</strong> Change one sensitivity setting at a
+time so you know what actually helped.
+</div>
+`
+},
+
+review:{
+title:"How Esports Teams Review Tournament Matches",
+icon:"📊",
+category:"Esports",
+time:"6 min read",
+body:`
+
+<p>
+Match review helps teams understand why a match went well or
+poorly.
+</p>
+
+<h2>Review Important Moments</h2>
+<p>
+Focus on fights, rotations, losses and major decisions.
+</p>
+
+<h2>Ask Why</h2>
+<p>
+Instead of only saying a decision was bad, ask what information
+was available at the time.
+</p>
+
+<h2>Study Communication</h2>
+<p>
+Look for unclear calls, unnecessary talking and missed information.
+</p>
+
+<h2>Find Patterns</h2>
+<p>
+Repeated mistakes are more important than isolated mistakes.
+</p>
+
+<h2>Create Action Points</h2>
+<p>
+Turn your review into a small list of things to practice next.
+</p>
+`
+},
+
+communication:{
+title:"How to Communicate in PUBG Esports",
+icon:"🎙️",
+category:"Strategy",
+time:"6 min read",
+body:`
+
+<p>
+Communication is one of the most important team skills in
+competitive PUBG.
+</p>
+
+<h2>Keep Calls Short</h2>
+<p>
+Give the most important information first.
+</p>
+
+<h2>Use Clear Locations</h2>
+<p>
+Use recognizable locations, directions and distances.
+</p>
+
+<h2>Share Important Information</h2>
+
+<ul>
+<li>Enemy location</li>
+<li>Damage</li>
+<li>Knocks</li>
+<li>Utility</li>
+<li>Rotation information</li>
+<li>Vehicle information</li>
+</ul>
+
+<h2>Avoid Unnecessary Talking</h2>
+<p>
+Too much communication can hide important information.
+</p>
+
+<h2>Respect Team Decisions</h2>
+<p>
+Once the team has chosen a plan, players should generally work
+together instead of creating separate plans.
+</p>
+`
+},
+
+/* =========================================
+   PMNC
+========================================= */
+
+pmnc:{
+title:"PMNC Explained: PUBG Mobile National Championship",
+icon:"🇵🇰",
+category:"Tournament",
+time:"10 min read",
+body:`
+
+<p>
+<strong>PMNC</strong> stands for <strong>PUBG MOBILE National Championship</strong>.
+It is a national-level competition designed to give teams in a
+specific country a pathway into the wider PUBG Mobile esports
+ecosystem.
+</p>
+
+<div class="article-tip">
+<strong>Important:</strong> PMNC rules, team counts, dates, stages
+and qualification pathways can change from one season or region
+to another. Always check the official tournament rulebook for the
+specific edition.
+</div>
+
+<h2>What Is PMNC?</h2>
+
+<p>
+PMNC is focused on competition inside a particular country or
+national region. It can provide a route for competitive squads to
+prove themselves at national level.
+</p>
+
+<h2>Who Can Participate?</h2>
+
+<p>
+Eligibility depends on the specific season and region. Tournament
+organizers can define requirements involving player age,
+residency, roster rules, account requirements and registration.
+</p>
+
+<h2>How Does Qualification Work?</h2>
+
+<p>
+The exact qualification system is not identical every season.
+Depending on the edition, teams may progress through open
+registration, qualifiers, group stages, semi-finals and finals.
+</p>
+
+<h2>Typical Tournament Structure</h2>
+
+<ol>
+<li>Registration</li>
+<li>Open or regional qualification</li>
+<li>Group / qualifying stage</li>
+<li>Further elimination or semi-final stage</li>
+<li>Grand Finals</li>
+</ol>
+
+<p>
+The actual stages and number of teams should always be checked
+against the official rules for that specific PMNC.
+</p>
+
+<h2>How Are Points Usually Earned?</h2>
+
+<p>
+PUBG Mobile competitive events generally use a combination of
+placement performance and eliminations. The exact scoring table
+can vary by tournament rulebook.
+</p>
+
+<div class="article-table-wrap">
+<table class="article-table">
+<thead>
+<tr>
+<th>Performance</th>
+<th>Can Affect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Placement</td>
+<td>Placement points</td>
+</tr>
+<tr>
+<td>Eliminations</td>
+<td>Elimination points</td>
+</tr>
+<tr>
+<td>Consistency</td>
+<td>Overall leaderboard position</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<h2>Why Is PMNC Important?</h2>
+
+<p>
+For developing teams, national competition can be an important
+step toward higher-level events. It gives players experience in
+structured matches, pressure situations and tournament
+communication.
+</p>
+
+<h2>What Happens After PMNC?</h2>
+
+<p>
+The answer depends on the specific season. A PMNC may connect to
+other national, regional or international competitions through
+qualification or invitations.
+</p>
+
+<h2>PMNC vs PMGO vs PMGC</h2>
+
+<p>
+PMNC is primarily national-level. PMGO is a global competition
+structure, while PMGC represents the global championship level.
+Their qualification systems are different and should not be
+treated as one identical format.
+</p>
+
+<h2>Final Summary</h2>
+
+<p>
+PMNC is one of the important competitive pathways for teams
+competing within a national PUBG Mobile ecosystem. If you want
+to enter PMNC, the most important things are to monitor official
+registration announcements, understand the current rulebook and
+build a reliable four-player squad where permitted by the event
+rules.
+</p>
+`
+},
+
+/* =========================================
+   PMGO
+========================================= */
+
+pmgo:{
+title:"PMGO Explained: PUBG MOBILE Global Open",
+icon:"🌍",
+category:"Tournament",
+time:"10 min read",
+body:`
+
+<p>
+<strong>PMGO</strong> stands for <strong>PUBG MOBILE Global Open</strong>.
+It is an international competition in the PUBG Mobile esports
+ecosystem designed around global and regional competitive
+pathways.
+</p>
+
+<div class="article-tip">
+<strong>Important:</strong> PMGO formats can change between editions.
+The exact number of teams, stages, dates and qualification routes
+must be checked against the rulebook for the particular PMGO
+edition.
+</div>
+
+<h2>What Is PMGO?</h2>
+
+<p>
+PMGO gives competitive PUBG Mobile teams an opportunity to compete
+at an international level. It can bring together teams from
+different regions through a structured qualification system.
+</p>
+
+<h2>Who Can Play PMGO?</h2>
+
+<p>
+Eligibility depends on the tournament's current rules. Teams
+normally need to meet registration, roster, regional and other
+competition requirements.
+</p>
+
+<h2>How Does PMGO Qualification Work?</h2>
+
+<p>
+The exact path can differ by edition. A tournament can use
+regional qualifiers, national or regional pathways, invited
+teams, or other qualification methods defined by its organizers.
+</p>
+
+<h2>Typical Stages</h2>
+
+<p>
+A global competition may contain several stages, such as
+qualifiers, regional competition, group stages and a final stage.
+However, the exact PMGO structure should always be checked for the
+specific edition.
+</p>
+
+<h2>How Do Teams Get Points?</h2>
+
+<p>
+Competitive PUBG Mobile scoring normally rewards both placement
+and eliminations. The exact scoring values are tournament-specific.
+</p>
+
+<h2>Why Is PMGO Important?</h2>
+
+<p>
+PMGO provides international competition experience. Teams have to
+deal with different playstyles, stronger opponents, travel or
+online pressure depending on the event format.
+</p>
+
+<h2>PMGO and Regional Competition</h2>
+
+<p>
+A team may need to perform strongly in its qualifying region before
+reaching a global stage. This makes regional consistency extremely
+important.
+</p>
+
+<h2>PMGO vs PMNC</h2>
+
+<p>
+PMNC is focused on national competition, while PMGO is designed
+around a broader international/global competitive structure.
+</p>
+
+<h2>PMGO vs PMGC</h2>
+
+<p>
+PMGO and PMGC are both international-level events, but they are
+different competitions with different qualification structures
+and purposes.
+</p>
+
+<h2>Final Summary</h2>
+
+<p>
+PMGO is an important part of international PUBG Mobile competition.
+For teams hoping to reach this level, strong teamwork, tournament
+experience and consistent results are essential.
+</p>
+`
+},
+
+/* =========================================
+   PMGC
+========================================= */
+
+pmgc:{
+title:"PMGC Explained: PUBG MOBILE Global Championship",
+icon:"🏆",
+category:"Tournament",
+time:"11 min read",
+body:`
+
+<p>
+<strong>PMGC</strong> stands for <strong>PUBG MOBILE Global Championship</strong>.
+It is the premier global championship event in the PUBG Mobile
+esports ecosystem.
+</p>
+
+<div class="article-tip">
+<strong>Important:</strong> PMGC formats are season-specific. The
+number of teams, qualification slots, stages, dates and scoring
+rules can change. Always use the official rules for the exact
+PMGC edition you are following.
+</div>
+
+<h2>What Is PMGC?</h2>
+
+<p>
+PMGC brings top competitive PUBG Mobile teams from different
+regions together for a global championship.
+</p>
+
+<h2>How Do Teams Reach PMGC?</h2>
+
+<p>
+Teams can qualify through the competitive pathways defined for
+that season. These pathways may involve regional leagues,
+regional championships, qualification points, direct qualification
+or other tournament mechanisms.
+</p>
+
+<h2>Why Are Regional Results Important?</h2>
+
+<p>
+Regional competitions can act as important qualification
+pathways. Teams need consistent results rather than relying on
+one good match.
+</p>
+
+<h2>PMGC Stages</h2>
+
+<p>
+The exact stages depend on the season. A PMGC edition can contain
+multiple phases before the final championship stage.
+</p>
+
+<h3>Qualification</h3>
+
+<p>
+Teams earn their place through the season's defined qualification
+system.
+</p>
+
+<h3>Group / Earlier Stage</h3>
+
+<p>
+Depending on the edition, qualified teams can compete through
+earlier stages before the final championship.
+</p>
+
+<h3>Grand Finals</h3>
+
+<p>
+The final stage brings the qualified teams together to determine
+the championship result.
+</p>
+
+<h2>How Is Scoring Decided?</h2>
+
+<p>
+The exact scoring system is published in the event rules. PUBG
+Mobile tournaments generally combine placement results and
+eliminations, but the exact values and tiebreakers can change.
+</p>
+
+<div class="article-table-wrap">
+<table class="article-table">
+<thead>
+<tr>
+<th>Factor</th>
+<th>Why It Matters</th>
+</tr>
+</thead>
+
+<tbody>
+<tr>
+<td>Placement</td>
+<td>Rewards survival and strong finishing positions</td>
+</tr>
+
+<tr>
+<td>Eliminations</td>
+<td>Rewards successful fights</td>
+</tr>
+
+<tr>
+<td>Consistency</td>
+<td>Helps teams remain competitive across multiple matches</td>
+</tr>
+
+<tr>
+<td>Tiebreakers</td>
+<td>Used when teams finish with equal scores according to the rules</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<h2>How Many Teams Play PMGC?</h2>
+
+<p>
+There is no single permanent team count that should be used for
+every PMGC season. The number of participating teams and how they
+reach each stage can change between editions.
+</p>
+
+<p>
+That is why this website intentionally does not display a fixed
+number as a permanent PMGC rule.
+</p>
+
+<h2>What Makes PMGC Different?</h2>
+
+<p>
+PMGC is the global championship level. Teams face opponents from
+different competitive regions and need to perform consistently
+across a high-pressure international environment.
+</p>
+
+<h2>PMGC vs PMGO</h2>
+
+<p>
+PMGO and PMGC are separate competitions. PMGO provides a global
+competitive platform, while PMGC is the global championship event.
+Their qualification systems should be checked separately.
+</p>
+
+<h2>PMGC vs PMNC</h2>
+
+<p>
+PMNC is national-level competition. PMGC is the global
+championship level. A team's competitive journey can involve
+different tournaments and qualification routes before reaching
+the highest global stage.
+</p>
+
+<h2>What Does a PMGC Champion Need?</h2>
+
+<ul>
+<li>Strong mechanical skill</li>
+<li>Excellent team communication</li>
+<li>Reliable rotations</li>
+<li>Strong game sense</li>
+<li>Good fight selection</li>
+<li>Consistency across matches</li>
+<li>Ability to perform under pressure</li>
+</ul>
+
+<h2>Final Summary</h2>
+
+<p>
+PMGC represents the highest global championship level in PUBG
+Mobile esports. Its exact format changes from season to season,
+so players and fans should always check the official event
+information before relying on team counts, dates or qualification
+details.
+</p>
+`
+}
+
+};
+
+/* =========================================
+   OPEN ARTICLE
+========================================= */
+
+function openArticle(id){
+
+const article=articles[id];
+
+if(!article) return;
+
+document.getElementById("homeSection").style.display="none";
+document.getElementById("articlePage").style.display="block";
+
+document.getElementById("articleTitle").textContent=article.title;
+
+document.getElementById("articleInfo").textContent=
+"Published: August 2026 • "+
+article.category+
+" • "+
+article.time;
+
+document.getElementById("articleCover").textContent=article.icon;
+
+document.getElementById("articleBody").innerHTML=article.body;
+
+createRelated(id);
+
+document.getElementById("navLinks")
+.classList.remove("mobile-open");
+
+window.scrollTo({
+top:0,
+behavior:"smooth"
+});
+
+}
+
+/* =========================================
+   HOME
+========================================= */
+
+function showHome(){
+
+document.getElementById("articlePage").style.display="none";
+
+document.getElementById("homeSection").style.display="block";
+
+document.getElementById("navLinks")
+.classList.remove("mobile-open");
+
+window.scrollTo({
+top:0,
+behavior:"smooth"
+});
+
+}
+
+/* =========================================
+   SEARCH
+========================================= */
+
+function searchArticles(){
+
+const query=
+document.getElementById("search")
+.value
+.toLowerCase()
+.trim();
+
+const cards=
+document.querySelectorAll("#articleGrid .card");
+
+cards.forEach(card=>{
+
+const title=
+(card.dataset.title || "").toLowerCase();
+
+const text=
+card.innerText.toLowerCase();
+
+if(
+title.includes(query) ||
+text.includes(query)
+){
+
+card.style.display="block";
+
+}else{
+
+card.style.display="none";
+
+}
+
+});
+
+}
+
+/* =========================================
+   CATEGORY FILTER
+========================================= */
+
+function filterCategory(category,button){
+
+document.querySelectorAll(".cat")
+.forEach(btn=>{
+btn.classList.remove("active");
+});
+
+button.classList.add("active");
+
+document.querySelectorAll("#articleGrid .card")
+.forEach(card=>{
+
+if(
+category==="all" ||
+card.dataset.category===category
+){
+
+card.style.display="block";
+
+}else{
+
+card.style.display="none";
+
+}
+
+});
+
+}
+
+/* =========================================
+   RELATED ARTICLES
+========================================= */
+
+function createRelated(currentId){
+
+const grid=
+document.getElementById("relatedGrid");
+
+grid.innerHTML="";
+
+const ids=
+Object.keys(articles)
+.filter(id=>id!==currentId)
+.slice(0,4);
+
+ids.forEach(id=>{
+
+const article=articles[id];
+
+const div=document.createElement("div");
+
+div.className="card";
+
+div.innerHTML=`
+
+<div class="card-image"
+style="height:120px;font-size:45px;">
+${article.icon}
+</div>
+
+<div class="card-content">
+
+<div class="card-meta">
+
+<span class="category">
+${article.category}
+</span>
+
+<span class="time">
+${article.time}
+</span>
+
+</div>
+
+<h3>
+${article.title}
+</h3>
+
+<a class="read">
+Read Article →
+</a>
+
+</div>
+`;
+
+div.onclick=()=>openArticle(id);
+
+grid.appendChild(div);
+
+});
+
+}
+
+/* =========================================
+   MOBILE MENU
+========================================= */
+
+function toggleMenu(){
+
+document
+.getElementById("navLinks")
+.classList.toggle("mobile-open");
+
+}
+
+/* =========================================
+   SCROLL
+========================================= */
+
+window.addEventListener("scroll",function(){
+
+const scrollTop=
+document.documentElement.scrollTop;
+
+const scrollHeight=
+document.documentElement.scrollHeight-
+document.documentElement.clientHeight;
+
+const percentage=
+scrollHeight>0
+?
+(scrollTop/scrollHeight)*100
+:
+0;
+
+document.getElementById("progressBar")
+.style.width=percentage+"%";
+
+const topBtn=
+document.getElementById("topBtn");
+
+if(scrollTop>400){
+
+topBtn.style.display="block";
+
+}else{
+
+topBtn.style.display="none";
+
+}
+
+});
+
+/* =========================================
+   ESCAPE
+========================================= */
+
+document.addEventListener("keydown",function(e){
+
+if(e.key==="Escape"){
+showHome();
+}
+
+});
+
+/* =========================================
+   INITIAL LOAD
+========================================= */
+
+document.addEventListener("DOMContentLoaded",function(){
+
+document.getElementById("articlePage")
+.style.display="none";
+
+document.getElementById("homeSection")
+.style.display="block";
+
+});
+
+</script>
+
+</body>
+</html>
